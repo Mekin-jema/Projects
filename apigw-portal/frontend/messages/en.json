@@ -1,0 +1,125 @@
+{
+  "catalog": {
+    "brand": "Safaricom",
+    "sidebar": {
+      "navigation": "Main navigation",
+      "dashboard": "Dashboard",
+      "home": "Home",
+      "productCatalog": "Product Catalog",
+      "productOffer": "Product Offer",
+      "productSpecification": "Product Specification",
+      "productFamily": "Product Family",
+      "approval": "Approval",
+      "offerGroup": "Product Offer Group",
+      "productReference": "Product Reference",
+      "loginApproval": "Login Approval",
+      "auditInfo": "Audit Info",
+      "configuration": "Configuration",
+      "provider": "Provider",
+      "readOnly": "Catalog sample · read only",
+      "open": "Open navigation",
+      "close": "Close navigation"
+    },
+    "header": {
+      "notifications": "Notifications",
+      "refresh": "Refresh catalog",
+      "user": "User profile",
+      "sampleControl": "Not included in this catalog sample"
+    },
+    "dashboard": {
+      "title": "Dashboard",
+      "greeting": "Hi there,",
+      "welcome": "Welcome",
+      "dateRange": "Live APIGW data",
+      "summary": "Catalog overview",
+      "charts": "Catalog charts"
+    },
+    "stats": {
+      "offerGroups": "Product Offer Groups",
+      "noGroupEndpoint": "Not exposed by this collection",
+      "offers": "Product Offers",
+      "fromGateway": "Total reported by APIGW",
+      "loaded": "{count} loaded from APIGW",
+      "waiting": "Waiting for catalog response",
+      "bundleOffers": "Bundle Product Offers",
+      "matchingReturned": "Matching returned records",
+      "noBundleField": "Not identified in response fields"
+    },
+    "charts": {
+      "offersByFamily": "Product Offers by Family",
+      "offerStatus": "Product Offer Status",
+      "returnedOnly": "Based on the response currently returned",
+      "options": "Chart options"
+    },
+    "offers": {
+      "title": "Product Offer",
+      "liveTag": "APIGW",
+      "subtitle": "Browse the offers returned by the product catalog service.",
+      "refresh": "Refresh",
+      "allOffers": "Returned offers",
+      "search": "Search returned offers",
+      "searchButton": "Apply search",
+      "clearSearch": "Clear search",
+      "noCreate": "Create offer unavailable",
+      "readOnly": "This sample is read-only.",
+      "unnamed": "Unnamed offer",
+      "familyUnavailable": "Family not provided",
+      "rowsPerPage": "Rows per page",
+      "pagination": "Product offer pages",
+      "pageRange": "{start}–{end} of {total}",
+      "previous": "Previous page",
+      "next": "Next page"
+    },
+    "table": {
+      "offer": "Product Offer",
+      "family": "Family",
+      "status": "Status"
+    },
+    "filters": {
+      "customerType": "Product Type ID",
+      "productFamily": "Product Family ID",
+      "offerGroup": "Product Offer Group ID",
+      "subGroup": "Product Offer Sub Group ID",
+      "any": "Any",
+      "clear": "Clear filter",
+      "apply": "Apply filters"
+    },
+    "states": {
+      "loading": "Loading catalog data…",
+      "loadFailed": "Offers could not be loaded.",
+      "noOffers": "No product offers matched this request.",
+      "retry": "Retry",
+      "noFamilyData": "No product family data in the response.",
+      "noStatusData": "No offer status data in the response.",
+      "chartError": "Catalog data is unavailable."
+    },
+    "detail": {
+      "title": "Product offer details",
+      "selectedOffer": "SELECTED OFFER",
+      "family": "Family",
+      "offerPrice": "Offer Price",
+      "sourceValue": "From APIGW response",
+      "tabs": "Offer detail sections",
+      "offerInfo": "Offer Info",
+      "eligibleOffers": "Eligible Offers",
+      "availability": "Offer Availability",
+      "contract": "Contract",
+      "price": "Product Offer Price",
+      "specification": "Product Specification",
+      "translations": "Translations",
+      "rawResponse": "Raw data",
+      "rawResponseTitle": "APIGW response",
+      "rawResponseDescription": "Read-only response fields returned for this product offer.",
+      "closeDialog": "Close dialog",
+      "noSelection": "Select an offer",
+      "selectHint": "Choose an item from the list to inspect its returned fields.",
+      "noFields": "This section is not included in the fields returned by APIGW.",
+      "translationNeedsId": "A product offer ID is required to request translations.",
+      "responseNote": "Values shown here come from the selected APIGW response."
+    },
+    "footer": {
+      "disclaimer": "Sample catalog view · No sample records are displayed.",
+      "source": "Source: configured APIGW product catalog"
+    }
+  }
+}

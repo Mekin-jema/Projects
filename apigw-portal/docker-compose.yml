@@ -1,0 +1,98 @@
+
+services:
+  # ==========================================
+  # PostgreSQL Database
+  # ==========================================
+  db:
+    image: pgvector/pgvector:pg16
+    container_name: apigw-portal-db
+
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-apigw_portal}
+      POSTGRES_USER: ${POSTGRES_USER:-apigw_portal}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change-me}
+
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+    restart: unless-stopped
+
+  # ==========================================
+  # Python FastAPI Backend
+  # ==========================================
+  api:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+
+    container_name: apigw-portal-api
+
+    environment:
+      DATABASE_URL: ${DATABASE_URL:-postgresql+asyncpg://${POSTGRES_USER:-apigw_portal}:${POSTGRES_PASSWORD:-change-me}@db:5432/${POSTGRES_DB:-apigw_portal}}
+
+      APIGW_PRODUCT_BASE_URL: ${APIGW_PRODUCT_BASE_URL:-}
+      APIGW_ACCESS_TOKEN: ${APIGW_ACCESS_TOKEN:-}
+      APIGW_TOKEN_URL: ${APIGW_TOKEN_URL:-}
+      APIGW_CLIENT_ID: ${APIGW_CLIENT_ID:-}
+      APIGW_CLIENT_SECRET: ${APIGW_CLIENT_SECRET:-}
+      APIGW_X_AUTHORIZATION: ${APIGW_X_AUTHORIZATION:-}
+
+    ports:
+      - "8000:8000"
+
+    depends_on:
+      db:
+        condition: service_healthy
+
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/v1/health').read()"
+        ]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+    restart: unless-stopped
+
+  # ==========================================
+  # Next.js Frontend
+  # ==========================================
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+
+    container_name: apigw-portal-frontend
+
+    environment:
+      BACKEND_URL: http://api:8000
+      NODE_ENV: production
+
+    ports:
+      - "3000:3000"
+
+    depends_on:
+      api:
+        condition: service_healthy
+
+    restart: unless-stopped
+
+# ==========================================
+# Persistent Database Storage
+# ==========================================
+volumes:
+  postgres_data:

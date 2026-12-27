@@ -1,0 +1,38 @@
+[project]
+name = "safaricom-apigw-portal"
+version = "0.1.0"
+description = "Read-only Safaricom APIGW product catalog dashboard"
+requires-python = ">=3.12"
+dependencies = [
+  "fastapi>=0.141.1",
+  "uvicorn[standard]>=0.54.0",
+  "pydantic>=2.13.5",
+  "pydantic-settings>=2.15.0",
+  "sqlalchemy[asyncio]>=2.1.3",
+  "asyncpg>=0.31.0",
+  "httpx>=0.28.0",
+]
+
+[build-system]
+requires = ["hatchling>=1.28.0"]
+build-backend = "hatchling.build"
+
+[dependency-groups]
+dev = [
+  "pytest>=9.0.0",
+  "anyio>=4.0.0",
+  "ruff>=0.14.0",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["app"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
